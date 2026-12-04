@@ -1,4 +1,4 @@
-extension Schema_Org {
+extension Schema {
 
     public struct Value: Sendable, Hashable {
 
@@ -10,13 +10,13 @@ extension Schema_Org {
     }
 }
 
-extension Schema_Org.Value {
+extension Schema.Value {
 
-    public init(_ node: Schema_Org.Node) {
+    public init(_ node: Schema.Node) {
         self.init(.node(node.node))
     }
 
-    public init(_ member: Schema_Org.Member) {
+    public init(_ member: Schema.Member) {
         self.init(.string(member.iri))
     }
 
@@ -57,12 +57,12 @@ extension Schema_Org.Value {
         Self(.string(duration.description))
     }
 
-    public static func member(_ member: Schema_Org.Member) -> Self {
+    public static func member(_ member: Schema.Member) -> Self {
         Self(member)
     }
 }
 
-extension Schema_Org.Value: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
+extension Schema.Value: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral {
 
     public init(stringLiteral value: String) {
         self.init(value)
@@ -77,11 +77,11 @@ extension Schema_Org.Value: ExpressibleByStringLiteral, ExpressibleByIntegerLite
     }
 }
 
-extension Schema_Org.Value {
+extension Schema.Value {
 
-    public var node: Schema_Org.Node? {
+    public var node: Schema.Node? {
         guard let node = value.node, !node.types.isEmpty || !node.properties.isEmpty else { return nil }
-        return Schema_Org.Node(node: node)
+        return Schema.Node(node: node)
     }
 
     public var text: String? {
@@ -100,15 +100,15 @@ extension Schema_Org.Value {
 
     public var boolean: Bool? {
         if let boolean = value.literal?.bool { return boolean }
-        return switch Schema_Org.term(of: value) {
+        return switch Schema.Vocabulary.term(of: value) {
         case "True": true
         case "False": false
         default: nil
         }
     }
 
-    public var member: Schema_Org.Member? {
-        Schema_Org.term(of: value).flatMap(Schema_Org.Member.named)
+    public var member: Schema.Member? {
+        Schema.Vocabulary.term(of: value).flatMap(Schema.Member.named)
     }
 
     public var url: IETF.RFC.`3986`.URI? {

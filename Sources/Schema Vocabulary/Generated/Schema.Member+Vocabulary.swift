@@ -1,4 +1,4 @@
-extension Schema_Org.Member {
+extension Schema.Member {
 
     public static let abdomen: Self = Self("Abdomen", classes: [.physicalExam])
 
@@ -1093,9 +1093,9 @@ extension Schema_Org.Member {
     public static let zoneBoardingPolicy: Self = Self("ZoneBoardingPolicy", classes: [.boardingPolicyType])
 }
 
-extension Schema_Org.Member {
+extension Schema.Member {
 
-    static let all: [Schema_Org.Member] = [
+    static let all: [Schema.Member] = [
         .abdomen,
         .activationFee,
         .activeActionStatus,

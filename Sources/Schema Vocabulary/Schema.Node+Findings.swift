@@ -1,31 +1,31 @@
-extension Schema_Org.Node {
+extension Schema.Node {
 
-    public var findings: [Schema_Org.Finding] {
-        var findings: [Schema_Org.Finding] = []
+    public var findings: [Schema.Finding] {
+        var findings: [Schema.Finding] = []
         for entry in node.properties {
-            guard let property = Schema_Org.Property.index[entry.key] else { continue }
+            guard let property = Schema.Property.index[entry.key] else { continue }
             if !property.domains.isEmpty, !classes.isEmpty,
                 !classes.contains(where: { type in property.domains.contains { type.isSubclass(of: $0) } })
             {
-                findings.append(Schema_Org.Finding(property: property, kind: .domain))
+                findings.append(Schema.Finding(property: property, kind: .domain))
             }
-            for value in entry.values.map(Schema_Org.Value.init) where !property.ranges.isEmpty && !value.fits(property.ranges) {
-                findings.append(Schema_Org.Finding(property: property, kind: .range(value)))
+            for value in entry.values.map(Schema.Value.init) where !property.ranges.isEmpty && !value.fits(property.ranges) {
+                findings.append(Schema.Finding(property: property, kind: .range(value)))
             }
         }
         return findings
     }
 }
 
-extension Schema_Org.Value {
+extension Schema.Value {
 
-    func fits(_ ranges: [Schema_Org.Class]) -> Bool {
+    func fits(_ ranges: [Schema.Class]) -> Bool {
         ranges.contains { range in
             range == .dataType || fits(range)
         }
     }
 
-    func fits(_ range: Schema_Org.Class) -> Bool {
+    func fits(_ range: Schema.Class) -> Bool {
         if let member, member.classes.contains(where: { $0.isSubclass(of: range) }) {
             return true
         }
@@ -33,7 +33,7 @@ extension Schema_Org.Value {
         case .node(let node):
             return node.types.isEmpty
                 ? !range.isDataType || range.isSubclass(of: .url)
-                : Schema_Org.Node(node: node).isInstance(of: range)
+                : Schema.Node(node: node).isInstance(of: range)
 
         case .literal(let literal):
             if literal.bool != nil { return range.isSubclass(of: .boolean) }
@@ -41,14 +41,14 @@ extension Schema_Org.Value {
             return range.isSubclass(of: .number) ? number != nil : range.isDataType && !range.isSubclass(of: .boolean)
 
         case .list(let values):
-            return values.allSatisfy { Schema_Org.Value($0).fits(range) }
+            return values.allSatisfy { Schema.Value($0).fits(range) }
         }
     }
 }
 
-extension Schema_Org.Class {
+extension Schema.Class {
 
     var isDataType: Bool {
-        self == .dataType || [Schema_Org.Class.text, .number, .boolean, .date, .dateTime, .time, .quantity].contains { isSubclass(of: $0) }
+        self == .dataType || [Schema.Class.text, .number, .boolean, .date, .dateTime, .time, .quantity].contains { isSubclass(of: $0) }
     }
 }

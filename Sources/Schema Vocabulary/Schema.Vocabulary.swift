@@ -1,8 +1,9 @@
-public enum Schema_Org {}
+extension Schema {
 
-public typealias SchemaOrg = Schema_Org
+    public enum Vocabulary {}
+}
 
-extension Schema_Org {
+extension Schema.Vocabulary {
 
     public static let version = "30.1"
 
@@ -13,7 +14,7 @@ extension Schema_Org {
     static let namespaces = ["https://schema.org/", "http://schema.org/", "schema:"]
 }
 
-extension Schema_Org {
+extension Schema.Vocabulary {
 
     static func term(ofIRI iri: String) -> String {
         namespaces.first(where: iri.hasPrefix).map { String(iri.dropFirst($0.count)) } ?? iri
