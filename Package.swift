@@ -25,15 +25,15 @@ let package = Package(
             name: "Schema Vocabulary",
             dependencies: [
                 .product(name: "W3C JSON-LD", package: "w3c-json-ld"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "ISO 8601", package: "iso-8601"),
             ]
         ),
         .executableTarget(
             name: "Schema Vocabulary Generator",
             dependencies: [
-                .product(name: "RFC 8259", package: "ietf-rfc-8259")
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259")
             ]
         ),
         .testTarget(
