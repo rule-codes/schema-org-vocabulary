@@ -1,6 +1,6 @@
 extension Schema {
 
-    public enum Vocabulary {}
+    @frozen public enum Vocabulary {}
 }
 
 extension Schema.Vocabulary {

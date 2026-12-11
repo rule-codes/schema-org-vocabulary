@@ -1,6 +1,6 @@
 extension Schema {
 
-    public struct Node: Sendable, Hashable {
+    @frozen public struct Node: Sendable, Hashable {
 
         public var node: W3C.JSON_LD.Node
 

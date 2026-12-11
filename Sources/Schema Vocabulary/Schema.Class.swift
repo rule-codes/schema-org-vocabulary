@@ -1,6 +1,6 @@
 extension Schema {
 
-    public struct Class: Sendable {
+    @frozen public struct Class: Sendable {
 
         public let term: String
 

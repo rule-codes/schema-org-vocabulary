@@ -1,6 +1,6 @@
 extension Schema {
 
-    public struct Finding: Sendable, Hashable {
+    @frozen public struct Finding: Sendable, Hashable {
 
         public var property: Schema.Property
 

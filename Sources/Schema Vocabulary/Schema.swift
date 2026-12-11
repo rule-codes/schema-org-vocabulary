@@ -1,1 +1,1 @@
-public enum Schema {}
+@frozen public enum Schema {}
