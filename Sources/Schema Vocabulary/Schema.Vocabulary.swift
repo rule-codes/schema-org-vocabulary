@@ -17,7 +17,7 @@ extension Schema.Vocabulary {
 extension Schema.Vocabulary {
 
     static func term(ofIRI iri: String) -> String {
-        namespaces.first(where: iri.hasPrefix).map { String(iri.dropFirst($0.count)) } ?? iri
+        namespaces.first { iri.hasPrefix($0) }.map { String(iri.dropFirst($0.count)) } ?? iri
     }
 
     static func term(of value: W3C.JSON_LD.Value) -> String? {

@@ -29,7 +29,7 @@ extension Schema.Node {
     }
 
     public func isInstance(of type: Schema.Class) -> Bool {
-        classes.contains { $0.isSubclass(of: type) }
+        node.types.contains { Schema.Class.named(Schema.Vocabulary.term(ofIRI: $0)).isSubclass(of: type) }
     }
 
     public subscript(property: Schema.Property) -> [Schema.Value] {
