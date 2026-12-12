@@ -1,13 +1,18 @@
 extension Generator {
 
+    static let sources = "Sources/Schema Vocabulary/Generated/"
+
+    static let allocations = "Tests/Allocations/Schema Vocabulary/"
+
     var files: [Generator.File] {
         [
-            Generator.File(name: "Schema.Class+Vocabulary.swift", text: classText),
-            Generator.File(name: "Schema.Property+Vocabulary.swift", text: propertyText),
-            Generator.File(name: "Schema.Member+Vocabulary.swift", text: memberText),
-            Generator.File(name: "Schema.Node+Vocabulary.swift", text: nodeText),
-            Generator.File(name: "Schema.Value+Vocabulary.swift", text: valueText),
-            Generator.File(name: "Schema.Assignment+Vocabulary.swift", text: assignmentText),
+            Generator.File(name: Self.sources + "Schema.Class+Vocabulary.swift", text: classText),
+            Generator.File(name: Self.sources + "Schema.Property+Vocabulary.swift", text: propertyText),
+            Generator.File(name: Self.sources + "Schema.Member+Vocabulary.swift", text: memberText),
+            Generator.File(name: Self.sources + "Schema.Node+Vocabulary.swift", text: nodeText),
+            Generator.File(name: Self.sources + "Schema.Value+Vocabulary.swift", text: valueText),
+            Generator.File(name: Self.sources + "Schema.Assignment+Vocabulary.swift", text: assignmentText),
+            Generator.File(name: Self.allocations + "Schema Vocabulary Generated Counted Tests.swift", text: countText),
         ]
     }
 
@@ -73,5 +78,22 @@ extension Generator {
                     + "        Self(.\(Self.identifier(property.name)), values)\n    }\n"
             }.joined(separator: "\n")
             + "}\n"
+    }
+
+    var countText: Swift.String {
+        "#if (os(macOS) || os(Linux)) && !DEBUG\n"
+            + "    import Benchmark\n    import Schema_Vocabulary\n    import Testing\n\n"
+            + "    extension Allocations {\n"
+            + "        static let assignment = Schema.Assignment(.about, [Schema.Value(Schema.Node(.thing))])\n"
+            + nodeClasses.map { term in
+                "\n        @Test\n"
+                    + "        func `\(Self.lower(term)) node and value`() {\n"
+                    + "            Self.record(\"Schema.Node.\(Self.name(term))(_:)\", expected: 4) {\n"
+                    + "                Benchmark.consume(Schema.Node.\(Self.name(term))(Self.assignment))\n            }\n"
+                    + "            Self.record(\"Schema.Value.\(Self.name(term))(_:)\", expected: 4) {\n"
+                    + "                Benchmark.consume(Schema.Value.\(Self.name(term))(Self.assignment))\n            }\n"
+                    + "        }\n"
+            }.joined()
+            + "    }\n#endif\n"
     }
 }
